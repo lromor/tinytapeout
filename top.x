@@ -35,11 +35,13 @@ const O_POLY_DO_SIGN_BIT = u32:2;
 
 const SPI_WORD_BITS = bit_count<PolyRequest>();
 
+#[derive(Default)]
 struct StepDir {
     step: u1,
     dir: u1,
 }
 
+#[derive(Default)]
 struct RelevantInputState {
     // SPI state
     spi_cs: u1,
@@ -101,10 +103,10 @@ impl Top {
             // Polynomial sampling stuff.
             want_poly_sample: poly_want_s,
             sample_value_result: poly_sample_result_r,
-            last_stepdir: StepDir{  ..zero!<StepDir>() },
+            last_stepdir: StepDir::default(),
             rising_delay_counter: u6:0,
 
-            last: RelevantInputState{ ..zero!<RelevantInputState>() },
+            last: RelevantInputState::default(),
         }
     }
 
